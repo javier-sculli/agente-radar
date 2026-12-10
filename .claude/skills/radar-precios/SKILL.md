@@ -1,6 +1,6 @@
 ---
 name: radar-precios
-description: Saca la foto diaria de precios de celulares de deVentas contra Cetrogar y Frávega, la guarda en el repo y cuenta qué cambió. Usar cuando digan "corré el radar", "radar de precios", "foto de precios" o desde la tarea programada.
+description: Saca la foto diaria de precios de celulares de deVentas contra Cetrogar, Oncity y Frávega, la guarda en el repo y cuenta qué cambió. Usar cuando digan "corré el radar", "radar de precios", "foto de precios" o desde la tarea programada.
 ---
 
 # Radar de precios
@@ -12,7 +12,7 @@ description: Saca la foto diaria de precios de celulares de deVentas contra Cetr
    - en cuántos modelos deVentas tiene el precio más bajo;
    - los modelos donde pierde y contra quién, con la diferencia;
    - qué cambió contra la foto anterior (si no hay foto anterior, decilo);
-   - si hubo errores de algún sitio, nombralos.
+   - si hubo errores de algún sitio, nombralos (desde la nube, Frávega suele dar 403: es un bloqueo conocido de su lado).
    Sin opiniones ni recomendaciones: solo lo que dicen los números.
 4. Guardá los cambios con un commit con el mensaje `Foto de precios AAAA-MM-DD` (la fecha de hoy) y subilos
    **directo a la rama principal (`main`)**, porque `fotos/` es la historia del radar.

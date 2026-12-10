@@ -1,4 +1,4 @@
-"""Radar de precios: saca una foto de los celulares de deVentas contra Cetrogar y Frávega.
+"""Radar de precios: saca una foto de los celulares de deVentas contra Cetrogar, Oncity y Frávega.
 
 Uso: python3 radar.py
 Guarda la foto en fotos/AAAA-MM-DD.json y escribe ultimo-resumen.md comparando con la foto anterior.
@@ -42,15 +42,26 @@ def deventas():
                    vendedor="deVentas", url=p["permalink"])
 
 
-def cetrogar(q):
-    d = json.loads(_get("https://www.cetrogar.com.ar/api/io/_v/api/intelligent-search/product_search/?count=30&query="
+def _vtex(host, nombre, q):
+    """Búsqueda pública de VTEX (Cetrogar y Oncity usan la misma)."""
+    d = json.loads(_get(f"https://{host}/api/io/_v/api/intelligent-search/product_search/?count=30&query="
                         + urllib.parse.quote(q)))
     for p in d["products"]:
         for it in p["items"]:
             o = it["sellers"][0]["commertialOffer"]
+            if not o["Price"]:
+                continue
             yield dict(titulo=p["productName"], sku=(it.get("referenceId") or [{}])[0].get("Value"),
                        precio=o["Price"], precio_lista=o["ListPrice"], en_stock=o["AvailableQuantity"] > 0,
-                       vendedor="Cetrogar", url="https://www.cetrogar.com.ar/" + p["linkText"] + "/p")
+                       vendedor=nombre, url=f"https://{host}/" + p["linkText"] + "/p")
+
+
+def cetrogar(q):
+    return _vtex("www.cetrogar.com.ar", "Cetrogar", q)
+
+
+def oncity(q):
+    return _vtex("www.oncity.com", "Oncity", q)
 
 
 def fravega(q):
@@ -110,7 +121,7 @@ def relevar():
             errores.append("No pude leer modelo/GB de: " + dv["titulo"])
             continue
         ofertas.append(dict(fecha=hoy, modelo=mod, gb=gb, sitio="deVentas", es_propio=True, es_combo=False, **dv))
-        for sitio, fn in (("Cetrogar", cetrogar), ("Frávega", fravega)):
+        for sitio, fn in (("Cetrogar", cetrogar), ("Oncity", oncity), ("Frávega", fravega)):
             vistos = set()
             try:
                 for o in fn(_consulta(mod)):
@@ -128,7 +139,7 @@ def relevar():
 
 
 def minimos(ofertas):
-    """Por modelo: precio de deVentas y mínimo de cada competidor (sin combos, Cetrogar con stock,
+    """Por modelo: precio de deVentas y mínimo de cada competidor (sin combos, Cetrogar y Oncity con stock,
     marketplace de Frávega sin lo que vende deVentas)."""
     t = {}
     for o in ofertas:
@@ -137,10 +148,10 @@ def minimos(ofertas):
         k = f'{o["modelo"]} {o["gb"]}GB'
         if o["sitio"] == "deVentas":
             col = "deVentas"
-        elif o["sitio"] == "Cetrogar":
+        elif o["sitio"] in ("Cetrogar", "Oncity"):
             if not o["en_stock"]:
                 continue
-            col = "Cetrogar"
+            col = o["sitio"]
         elif o["es_propio"]:
             col = "Frávega"
         elif o["vendedor"] == "deVentas":
@@ -161,7 +172,7 @@ def pct(a, b):
 
 
 def resumen(hoy, t, previo, errores):
-    cols = ["Cetrogar", "Frávega", "Marketplace"]
+    cols = ["Cetrogar", "Oncity", "Frávega", "Marketplace"]
     lineas = [f"# Radar de precios · {hoy}", "",
               "Diferencia = deVentas contra el competidor. Negativo: deVentas más barato.", "",
               "| Modelo | deVentas | vs ayer | " + " | ".join(cols) + " | Gana |",
