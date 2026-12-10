@@ -14,8 +14,10 @@ description: Saca la foto diaria de precios de celulares de deVentas contra Cetr
    - qué cambió contra la foto anterior (si no hay foto anterior, decilo);
    - si hubo errores de algún sitio, nombralos (desde la nube, Frávega suele dar 403: es un bloqueo conocido de su lado).
    Sin opiniones ni recomendaciones: solo lo que dicen los números.
-4. Guardá los cambios con un commit con el mensaje `Foto de precios AAAA-MM-DD` (la fecha de hoy) y subilos
-   **directo a la rama principal (`main`)**, porque `fotos/` es la historia del radar.
+4. Guardá los cambios con un commit con el mensaje `Foto de precios AAAA-MM-DD` (la fecha de la foto) y subilos
+   **directo a la rama principal**, porque `fotos/` es la historia del radar:
+   `git add fotos ultimo-resumen.md && git commit -m "Foto de precios AAAA-MM-DD" && git push origin HEAD:main`
+   (en la nube el repo arranca sin rama: no hagas checkout, empujá `HEAD` a `main`).
 5. Respondé con el resumen del paso 3.
 
 ## Si algo falla

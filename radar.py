@@ -111,9 +111,14 @@ def _consulta(modelo):
     return "galaxy " + q
 
 
+def hoy_ar():
+    """Fecha de hoy en Argentina (la máquina de la nube está en UTC)."""
+    return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).date().isoformat()
+
+
 def relevar():
     """Releva todo y devuelve (ofertas, errores). Un sitio caído no frena el resto."""
-    hoy = datetime.date.today().isoformat()
+    hoy = hoy_ar()
     ofertas, errores = [], []
     for dv in deventas():
         mod, gb = modelo_gb(dv["titulo"])
@@ -203,7 +208,7 @@ def resumen(hoy, t, previo, errores):
 def main():
     aqui = os.path.dirname(os.path.abspath(__file__))
     os.makedirs(os.path.join(aqui, "fotos"), exist_ok=True)
-    hoy = datetime.date.today().isoformat()
+    hoy = hoy_ar()
     ofertas, errores = relevar()
     anteriores = sorted(p for p in glob.glob(os.path.join(aqui, "fotos", "*.json"))
                         if not p.endswith(hoy + ".json"))
