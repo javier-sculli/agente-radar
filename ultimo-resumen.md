@@ -2,17 +2,17 @@
 
 Diferencia = deVentas contra el competidor. Negativo: deVentas más barato.
 
-| Modelo | deVentas | vs ayer | Cetrogar | Frávega | Marketplace | Gana |
-|---|---|---|---|---|---|---|
-| a07 64GB | $239.999 | — | — | — | — | sin competencia |
-| a08 64GB | $343.999 | — | $459.999 (-25,2%) | — | — | deVentas |
-| a18 128GB | $543.999 | — | — | — | — | sin competencia |
-| a37 256GB | $1.299.999 | — | $999.999 (+30,0%) | — | — | Cetrogar |
-| s25+ 512GB | $2.249.999 | — | — | — | — | sin competencia |
-| s25fe 256GB | $1.776.599 | — | — | — | — | sin competencia |
-| zfold5 256GB | $3.651.799 | — | $2.999.999 (+21,7%) | — | — | Cetrogar |
+| Modelo | deVentas | vs ayer | Cetrogar | Oncity | Frávega | Marketplace | Gana |
+|---|---|---|---|---|---|---|---|
+| a07 64GB | $239.999 | — | — | $299.999 (-20,0%) | — | — | deVentas |
+| a08 64GB | $343.999 | — | $459.999 (-25,2%) | $459.999 (-25,2%) | — | — | deVentas |
+| a18 128GB | $543.999 | — | — | $639.999 (-15,0%) | — | — | deVentas |
+| a37 256GB | $1.299.999 | — | $999.999 (+30,0%) | $999.999 (+30,0%) | — | — | Cetrogar |
+| s25+ 512GB | $2.249.999 | — | — | — | — | — | sin competencia |
+| s25fe 256GB | $1.776.599 | — | — | — | — | — | sin competencia |
+| zfold5 256GB | $3.651.799 | — | $2.999.999 (+21,7%) | — | — | — | Cetrogar |
 
-deVentas tiene el precio más bajo en 1 de 3 modelos con competencia (7 en total).
+deVentas tiene el precio más bajo en 3 de 5 modelos con competencia (7 en total).
 Primera foto: no hay foto anterior para comparar.
 
 Errores de esta corrida:
