@@ -9,6 +9,7 @@ import glob
 import json
 import os
 import re
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -20,8 +21,13 @@ COMBO = re.compile(r"combo|\s\+\s*(auricular|smartwatch|havit|parlante)", re.I)
 
 def _get(url):
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-        return r.read().decode()
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            return r.read().decode()
+    except urllib.error.HTTPError as e:
+        # El detalle dice quién bloquea: el entorno (dominio no habilitado) o el sitio (su firewall)
+        cuerpo = e.read(300).decode(errors="replace").replace("\n", " ")
+        raise RuntimeError(f"HTTP {e.code} · servidor: {e.headers.get('Server') or e.headers.get('Via') or '?'} · {cuerpo[:160]}")
 
 
 def deventas():
