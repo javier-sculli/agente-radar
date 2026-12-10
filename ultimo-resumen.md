@@ -16,11 +16,11 @@ deVentas tiene el precio más bajo en 1 de 3 modelos con competencia (7 en total
 Primera foto: no hay foto anterior para comparar.
 
 Errores de esta corrida:
-- Frávega / a18 128GB: HTTP Error 403: Forbidden
-- Frávega / a18 128GB: HTTP Error 403: Forbidden
-- Frávega / a08 64GB: HTTP Error 403: Forbidden
-- Frávega / a37 256GB: HTTP Error 403: Forbidden
-- Frávega / s25fe 256GB: HTTP Error 403: Forbidden
-- Frávega / s25+ 512GB: HTTP Error 403: Forbidden
-- Frávega / a07 64GB: HTTP Error 403: Forbidden
-- Frávega / zfold5 256GB: HTTP Error 403: Forbidden
+- Frávega / a18 128GB: HTTP 403 · servidor: CloudFront · <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <HTML><HEAD><META HTTP-EQUIV="Content-Type" CONTENT="text
+- Frávega / a18 128GB: HTTP 403 · servidor: CloudFront · <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <HTML><HEAD><META HTTP-EQUIV="Content-Type" CONTENT="text
+- Frávega / a08 64GB: HTTP 403 · servidor: CloudFront · <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <HTML><HEAD><META HTTP-EQUIV="Content-Type" CONTENT="text
+- Frávega / a37 256GB: HTTP 403 · servidor: CloudFront · <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <HTML><HEAD><META HTTP-EQUIV="Content-Type" CONTENT="text
+- Frávega / s25fe 256GB: HTTP 403 · servidor: CloudFront · <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <HTML><HEAD><META HTTP-EQUIV="Content-Type" CONTENT="text
+- Frávega / s25+ 512GB: HTTP 403 · servidor: CloudFront · <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <HTML><HEAD><META HTTP-EQUIV="Content-Type" CONTENT="text
+- Frávega / a07 64GB: HTTP 403 · servidor: CloudFront · <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <HTML><HEAD><META HTTP-EQUIV="Content-Type" CONTENT="text
+- Frávega / zfold5 256GB: HTTP 403 · servidor: CloudFront · <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <HTML><HEAD><META HTTP-EQUIV="Content-Type" CONTENT="text
